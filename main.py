@@ -22,6 +22,8 @@ def validate(text):
         sys.exit("entry must not be only whitespace")
     if "\n" in text or "\r" in text:
         sys.exit("entry must stay on one line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        sys.exit("entry must not contain control characters")
     text.encode("utf-8")
 
 
@@ -50,4 +52,4 @@ if __name__ == "__main__":
     path = emit()
     if "--check" in sys.argv[1:]:
         verify(path)
-        print("ok: %d chars" % len(LINE))
+        print("ok: %d chars, stdout-discipline clean" % len(LINE))
