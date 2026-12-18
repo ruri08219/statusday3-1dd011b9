@@ -35,7 +35,19 @@ def emit():
         fh.write(LINE + "\n")
     os.chmod(tmp, 0o644)
     os.replace(tmp, dest)
+    return dest
+
+
+def verify(dest):
+    with open(dest, "r", encoding="utf-8") as fh:
+        written = fh.read()
+    if written != LINE + "\n":
+        sys.exit("round-trip mismatch: file content differs from LINE")
+    validate(written.rstrip("\n"))
 
 
 if __name__ == "__main__":
-    emit()
+    path = emit()
+    if "--check" in sys.argv[1:]:
+        verify(path)
+        print("ok: %d chars" % len(LINE))
